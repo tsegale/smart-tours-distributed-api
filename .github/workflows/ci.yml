@@ -110,7 +110,7 @@ jobs:
           TEST_DATABASE_URL: postgresql+psycopg://ai:ai@localhost:5432/ai_test
           TEST_REDIS_URL: redis://localhost:6379/15
       # Retrieval quality against the committed baseline: a cached ONNX model and no paid API.
-      - uses: actions/cache@v5
+      - uses: actions/cache@v6
         with:
           path: ~/.cache/huggingface
           key: hf-${{ hashFiles('ai-recommendation-service/eval/baseline.json', 'ai-recommendation-service/app/embeddings.py') }}
@@ -244,7 +244,7 @@ jobs:
           ignore-unfixed: true
           exit-code: "1"
       - name: SBOM
-        uses: anchore/sbom-action@66cbf4bc1f1c0d2edc94016e65bc221b6bb0ad6c # v0.24.3
+        uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
         with:
           image: ${{ steps.image.outputs.name }}
           format: spdx-json
